@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="wb-theme-bubble-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7aa2ff"/>
+      <stop offset="1" stop-color="#3b6ae8"/>
+    </linearGradient>
+  </defs>
+  <path d="M10.5 7.5h15a4.5 4.5 0 0 1 4.5 4.5v8.5a4.5 4.5 0 0 1-4.5 4.5h-6.1L12.8 29v-4h-2.3A4.5 4.5 0 0 1 6 20.5V12a4.5 4.5 0 0 1 4.5-4.5Z" fill="url(#wb-theme-bubble-fill)"/>
+  <circle cx="13.3" cy="16.2" r="1.7" fill="#f9fafe"/>
+  <circle cx="18" cy="16.2" r="1.7" fill="#f9fafe"/>
+  <circle cx="22.7" cy="16.2" r="1.7" fill="#f9fafe"/>
+</svg>

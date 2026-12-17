@@ -1,0 +1,8 @@
+# dsh-workbuddy-sky-theme — bundle patch
+#
+# 只插入一行插件；真正的换肤逻辑在浏览器半侧（client.js）：
+# 通过 ctx.theme.overrideTokens('dsh-workbuddy-sky-theme', tokens) 在 DSH 内置的
+# 浅色 / 深色主题之上叠一层 WorkBuddy token 覆盖层，不改动用户的主题偏好。
+- insert:
+    - id: dsh-workbuddy-sky-theme
+      name: dsh-workbuddy-sky-theme

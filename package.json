@@ -1,0 +1,65 @@
+{
+  "name": "dsh-workbuddy-sky-theme",
+  "version": "1.0.0",
+  "description": "WorkBuddy-style theme for DeepSeek Harness: sky-blue light palette and deep-slate dark palette extracted from WorkBuddy 5.13.1.",
+  "author": "adamcjm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adamcjm/dsh-workbuddy-sky-theme.git"
+  },
+  "homepage": "https://github.com/adamcjm/dsh-workbuddy-sky-theme#readme",
+  "bugs": {
+    "url": "https://github.com/adamcjm/dsh-workbuddy-sky-theme/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "assets",
+    "docs",
+    "test",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/theme.mjs"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "deepseek",
+    "dsh",
+    "dsh-plugin",
+    "theme",
+    "workbuddy",
+    "skin"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  }
+}

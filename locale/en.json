@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy Theme",
+    "description": "WorkBuddy 5.13.1 blue-and-white skin: activates automatically after install. In Settings → Appearance, choose Light for WorkBuddy Light, Dark for WorkBuddy Dark, or Follow system to switch with the OS. Overrides 158 color tokens and leaves fonts, font sizes, and the theme preference untouched. Disabling or removing the plugin restores the stock DSH theme while keeping the current appearance preference.",
+    "detail": "docs/DETAIL.md"
+  }
+}

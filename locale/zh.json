@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy 主题",
+    "description": "WorkBuddy 5.13.1 蓝白配色主题：安装后自动生效；打开「设置 → 外观」选「浅色」即 WorkBuddy Light，选「深色」即 WorkBuddy Dark，选「跟随系统」自动切换。覆盖 158 个颜色 token，不改字体、字号或主题偏好；禁用或卸载后恢复 DSH 原生主题（当前外观设置保留）。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
