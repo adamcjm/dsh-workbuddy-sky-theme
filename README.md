@@ -13,12 +13,21 @@
 
 ## 安装
 
-本包位于 `~/.dsh/dev/dsh-workbuddy-sky-theme`。在 DSH 中任选一种方式安装本地目录：
+从 npm（把 `desktop` 换成你的 DSH profile 名）：
 
-1. 让 DSH 的 `plugin_manager` 安装：`install_bundle`，`target` 取本目录绝对路径；
-2. 或打开 DSH 的 **插件** 页面 → 添加插件 → 选择本目录。
+```bash
+dsh plugin --profile desktop add dsh-workbuddy-sky-theme@1.0.1
+```
 
-安装后插件在客户端启动时自动注册 token 覆盖层，无需重启会话即可生效。
+或直接从 GitHub 安装：
+
+```bash
+dsh plugin --profile desktop add github:adamcjm/dsh-workbuddy-sky-theme
+```
+
+也可以在 DSH 的 **插件 → Discover** 安装（本插件收录进插件市场后；目录条目见 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)）。
+
+本地开发：打开 DSH 的 **插件** 页面添加本目录，或让 `plugin_manager` 的 `install_bundle` 指向本目录绝对路径。安装后插件在客户端启动时自动注册 token 覆盖层，无需重启会话即可生效。
 
 ## 选择 WorkBuddy 的浅色 / 深色
 
@@ -28,14 +37,7 @@
 - 选 **深色**：WorkBuddy Dark；
 - 选 **跟随系统**：由系统深浅色自动决定。
 
-> 本机安装时已把 DSH 外观偏好从「深色」切到「浅色」并备份了原 `cordis.patch.yml`，现在打开即见 WorkBuddy 同款蓝白界面。想恢复深色，在「外观」里选「深色」即可（仍是 WorkBuddy Dark 配色）。
-
-### 安装时对偏好的改动与恢复
-
-- 改动：安装主题时把 `~/.dsh/profiles/desktop/cordis.patch.yml` 里 `ui-theme` 的 `preference: dark` 改为 `preference: light`；备份在同目录的 `cordis.patch.yml.bak-before-workbuddy-theme-20261217-150909`。这一步是安装动作，不是插件代码行为。
-- 插件运行时只调用 `ctx.theme.overrideTokens(...)`，不调用 `setTheme`、不写字体/字号/偏好。
-- 禁用或卸载插件：token 覆盖层撤销，DSH 回到**原生**主题，但外观偏好仍是禁用时的值（当前为「浅色」→ 原生浅色，不会自动变回原生深色）。
-- 想回到原来的「原生深色」：先在插件页禁用/卸载 `dsh-workbuddy-sky-theme`，再到「外观」选「深色」（或把备份里 `ui-theme.config.preference` 恢复为 `dark`）。
+插件运行时只调用 `ctx.theme.overrideTokens(...)` 并注入一条 scoped 样式，不调用 `setTheme`、不写字体/字号/偏好。禁用或卸载后 token 覆盖层撤销，DSH 回到**原生**主题，并保留你当时的外观偏好。
 
 ## 字体与字号
 
@@ -61,6 +63,8 @@ dsh-workbuddy-sky-theme/
 ├── client.js               Client 半侧：158 项 {light,dark} token 覆盖
 ├── locale/{zh,en}.json     插件名称与描述
 ├── icon.svg                插件图标
+├── assets/icon-180.png     市场卡片用 180px 图标
+├── LICENSE                 MIT
 ├── docs/
 │   ├── DETAIL.md           插件详情页（英文，单图）
 │   ├── DETAIL.zh.md        插件详情页（中文，单图）
@@ -74,8 +78,7 @@ dsh-workbuddy-sky-theme/
 ## 验证
 
 ```bash
-cd ~/.dsh/dev/dsh-workbuddy-sky-theme
-node test/theme.mjs
+npm test
 ```
 
 测试在 `vm` 中加载真实 `client.js`，断言：
@@ -88,7 +91,7 @@ node test/theme.mjs
 
 ## 卸载
 
-在 DSH 插件页面禁用或移除 `dsh-workbuddy-sky-theme` 即可。`ctx.effect` 会撤销 `overrideTokens` 层，DSH 回到原生配色，并保留当前外观偏好（不会自动改动「浅色/深色」设置）。若要回到安装前的原生深色，见上节「安装时对偏好的改动与恢复」。
+在 DSH 插件页面禁用或移除 `dsh-workbuddy-sky-theme` 即可。`ctx.effect` 会撤销 `overrideTokens` 层，DSH 回到原生配色，并保留当前外观偏好（不会自动改动「浅色/深色」设置）。
 
 ## 许可
 
