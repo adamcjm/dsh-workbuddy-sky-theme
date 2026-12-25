@@ -11,12 +11,18 @@
 
 配色、字体、字号的完整解析见 [docs/THEME-SPEC.md](docs/THEME-SPEC.md)。
 
+## 兼容性
+
+- 当前版本 **1.0.2** 按 DSH **0.4.0-alpha.1** 的 `ctx.theme.overrideTokens` 运行时与随包 token 表核对，`engines.dsh` 为 `^0.4.0-alpha.1`。
+- 该范围覆盖 **0.4.x** 系列（含 `0.4.0-alpha.1`、后续 0.4 预发布与 0.4 稳定版），不包含 **0.5.0** 及以上；0.3.x 不再声明支持。DSH 0.4.0-alpha.1 的升级指南没有预告会触及本主题所用主题 API、token 或侧边栏选择器的变更，但 0.5 或其他破坏性发布前仍需复核。
+- 侧边栏的选中行与新会话按钮样式依赖 DSH 当前的 CSS Module 类名片段（`_sidebarCol` / `_sessionRow` / `_selected` / `_newSession`）。若后续版本改名，158 项 token 覆盖仍会生效，但这两处侧边栏细节需要同步更新。
+
 ## 安装
 
 从 npm（把 `desktop` 换成你的 DSH profile 名）：
 
 ```bash
-dsh plugin --profile desktop add dsh-workbuddy-sky-theme@1.0.1
+dsh plugin --profile desktop add dsh-workbuddy-sky-theme@1.0.2
 ```
 
 或直接从 GitHub 安装：
@@ -85,7 +91,8 @@ npm test
 
 - 模块 id = 包名、`inject: ['theme']`、`apply()` 通过 `ctx.effect` 注册并在清理时调用 disposer；
 - 158 项全部是 `{ light, dark }` 非空字符串对；
-- 135 个 DSH alias token 全覆盖；token 名与 DSH 0.3.0-rc.3 默认表对齐（防止拼写漂移）；
+- `engines.dsh` 为 `^0.4.0-alpha.1`，运行时门禁接受 DSH 0.4.0-alpha.1；
+- 135 个 DSH alias token 全覆盖；token 名与 DSH 0.4.0-alpha.1 默认表对齐（防止拼写漂移）；
 - 关键色与 WorkBuddy 采样/源 token 一致；
 - 26 组对比校验通过：含两种模式的主/次/三级/caption 文字、链接，以及 DSH 真实组件配对（输入栏发送按钮 `label-on-color` on `button-info-fill/hover`、主按钮 `label-primary-foreground` on `button-primary-fill/hover`、反色按钮 `label-primary-inverted` on `button-contrast-fill`）。浅色主文字 17.03:1、发送按钮 4.76:1；深色发送按钮 4.60:1 / hover 5.29:1。
 

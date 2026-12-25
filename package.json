@@ -1,6 +1,6 @@
 {
   "name": "dsh-workbuddy-sky-theme",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "WorkBuddy-style theme for DeepSeek Harness: sky-blue light palette and deep-slate dark palette extracted from WorkBuddy 5.13.1.",
   "author": "adamcjm",
   "repository": {
@@ -47,7 +47,7 @@
   "license": "MIT",
   "engines": {
     "node": ">=20",
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.4.0-alpha.1"
   },
   "dsh": {
     "manifestVersion": 1,

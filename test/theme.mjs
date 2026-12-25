@@ -7,7 +7,7 @@
  *   - client module id, inject contract and dispose path;
  *   - every value is a { light, dark } pair of non-empty strings;
  *   - every DSH alias token (135) and every specific token (14) is covered,
- *     and every name exists in the DSH 0.3.0-rc.3 token sheets;
+ *     and every name exists in the DSH 0.4.0-alpha.1 token sheet;
  *   - key WorkBuddy colors match the sampled window and source tokens;
  *   - core text/button contrast ratios pass in both palettes.
  *
@@ -32,6 +32,16 @@ function check(name, pass, detail = '') {
 function eq(name, actual, expected) {
   check(name, JSON.stringify(actual) === JSON.stringify(expected), `actual=${JSON.stringify(actual)}`)
 }
+
+/* ------------------------------------------------------------------ *
+ * 0. DSH checks engines.dsh before importing any bundle or plugin code
+ * ------------------------------------------------------------------ */
+const DSH_UNDER_TEST = '0.4.0-alpha.1'
+check('manifest engine range targets the DSH 0.4 line from 0.4.0-alpha.1',
+  manifest.engines?.dsh === '^0.4.0-alpha.1', `engines.dsh=${manifest.engines?.dsh}`)
+check('token fixture is labelled with the DSH release it was checked against',
+  dsh.dshVersion === DSH_UNDER_TEST
+  && dsh.source === `@deepseek-ai/dsh-client-ui-theme ${DSH_UNDER_TEST} src/styles/design-platform.css`)
 
 /* ------------------------------------------------------------------ *
  * 1. Load the client bundle the way DSH's ModuleLoader does
@@ -167,7 +177,7 @@ const contrastChecks = [
   ['light secondary text on sidebar', mode('--dsw-alias-label-secondary', 'light'), mode('--dsw-specific-sidebar-fill', 'light'), 4.5],
   ['light tertiary text on sidebar', mode('--dsw-alias-label-tertiary', 'light'), mode('--dsw-specific-sidebar-fill', 'light'), 4.5],
   ['light link on canvas', mode('--dsw-alias-link', 'light'), mode('--dsw-alias-bg-base', 'light'), 4.5],
-  // Real component pairings from DSH 0.3.0-rc.3 client CSS.
+  // Real component pairings from DSH 0.4.0-alpha.1 client CSS.
   ['light send button (label-on-color on button-info-fill)', mode('--dsw-alias-label-on-color', 'light'), mode('--dsw-alias-button-info-fill', 'light'), 4.5],
   ['light send button hover (label-on-color on button-info-hover)', mode('--dsw-alias-label-on-color', 'light'), mode('--dsw-alias-button-info-hover', 'light'), 4.5],
   ['light primary button (label-primary-foreground on button-primary-fill)', mode('--dsw-alias-label-primary-foreground', 'light'), mode('--dsw-alias-button-primary-fill', 'light'), 4.5],

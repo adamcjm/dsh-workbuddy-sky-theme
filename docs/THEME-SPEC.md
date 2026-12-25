@@ -207,7 +207,7 @@ cd ~/.dsh/dev/dsh-workbuddy-sky-theme
 node test/theme.mjs
 ```
 
-测试在 `vm` 中加载真实 `client.js`，捕获 `ctx.theme.overrideTokens` 的入参并核对：模块 id / inject / disposer、158 项全部为 `{light,dark}` 对、135 个 DSH alias 全覆盖、名称与 DSH 0.3.0-rc.3 `design-platform.css` 默认 token 表（`test/fixtures/dsh-default-tokens.json`）对齐、关键色与对比度。
+测试在 `vm` 中加载真实 `client.js`，捕获 `ctx.theme.overrideTokens` 的入参并核对：`engines.dsh`、模块 id / inject / disposer、158 项全部为 `{light,dark}` 对、135 个 DSH alias 全覆盖、名称与 DSH 0.4.0-alpha.1 `design-platform.css` 默认 token 表（`test/fixtures/dsh-default-tokens.json`）对齐、关键色与对比度。
 
 ### 运行中 DSH 的实测（安装后截屏采样）
 
